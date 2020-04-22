@@ -79,3 +79,5 @@ letter1.to = [
 ];
 letter1.id = await cdsServiceClient.create(letter1);
 ```
+
+More information - [Quick-Start](https://github.com/scottdurow/cdsify/wiki/Quick-start)
