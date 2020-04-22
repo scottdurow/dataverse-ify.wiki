@@ -1,4 +1,3 @@
-# Quick Start
 From your terminal of choice:
 
 ```
