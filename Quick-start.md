@@ -99,7 +99,7 @@ try {
 }
 
 ```
-Check out a sample template repo [cdsify-jswebresource-template](https://github.com/scottdurow/cdsify-jswebresource-template)
+For an example of a webpack configuration, check out a sample template repo [cdsify-jswebresource-template](https://github.com/scottdurow/cdsify-jswebresource-template)
 
 
 
