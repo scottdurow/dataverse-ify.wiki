@@ -36,3 +36,5 @@ node-cds-auth someorg.crm11.dynamics.com
 ```
 
 When you run the test, the cdsify implementation of the WebApi will be used and so you can run integration tests as though they were running inside the browser!
+
+It's worth noting that this does not need any metadata generated until you start using the cdsify odataify and sdkify.
