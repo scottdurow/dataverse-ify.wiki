@@ -12,11 +12,11 @@ npm install --save cdsify
 
 Now you need to auth against CDS using:
 ```
-npx node-cds-gen [tennant] [environment]
+npx node-cds-auth [environment]
 ```
 E.g.
 ```
-npx node-cds-gen contoso.onmicrosoft.com contosoorg.crm.dynamics.com
+npx node-cds-auth contosoorg.crm.dynamics.com
 ```
 
 Now you can generate your types
