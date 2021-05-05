@@ -12,7 +12,7 @@ const webapiStyleEntity = odataify("Create",sdkStyleEntity);
 await Xrm.WebApi.create("opportunity", webapiStyleEntity);
 ```
 
-This is basically what the CdsServiceClient implementations do. See [XrmContextServiceClient](https://github.com/scottdurow/cdsify/blob/04a11f0fb56f06ccb2707a6fed2dc979c041545b/src/cdsify/CdsServiceClient/XrmContextServiceClient.ts#L18)
+This is basically what the CdsServiceClient implementations do. See [XrmContextServiceClient](https://github.com/scottdurow/dataverse-ify/blob/master/src/dataverse-ify/CdsServiceClient/XrmContextServiceClient.ts)
 
 Then when you retrieve a record you can do the reverse using:
 ```
@@ -20,7 +20,7 @@ const response = await Xrm.WebApi.retrieveRecord("opportunity", id, query);
 const sdkified = (await sdkify(response, "opportunity")) as Opportunity;
 ```
 
-For some visibility of the transformations - take a look at some of the [unit tests](https://github.com/scottdurow/cdsify/tree/master/src/cdsify/__tests__/unit-tests).
+For some visibility of the transformations - take a look at some of the [unit tests](https://github.com/scottdurow/dataverse-ify/tree/master/src/dataverse-ify/__tests__/unit-tests).
 
 The same goes for functions and actions:
 ```
