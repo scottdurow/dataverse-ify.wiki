@@ -20,14 +20,14 @@ Works with [dataverse-gen](https://www.npmjs.com/package/dataverse-gen) and [dat
 
 ## Differences to other libraries
 1. Works right from inside VSCode
-1. Provides similar syntax similar to the server-side CDS/XRM SDK (e.g. IOrganizationService create, update, delete, retrieve, retreiveMultiple, execute)
+1. Provides similar syntax similar to the server-side Dataverse/CDS/XRM SDK (e.g. IOrganizationService create, update, delete, retrieve, retreiveMultiple, execute)
 1. Deals with some of the limitations of the WebApi (e.g. not being able to null lookup fields).
 1. Deals with the complexity of calling actions/functions via the WebApi.
 1. The API is delivered as node modules that can be webpacked into your own libraries rather than loaded as externals.
 1. Runs purely on nodejs and works cross-platform.
 1. Delivered via npm - not NuGet - and so only needs VSCode.
-1. Uses On-behalf-of authentication flow - no username/password/appid needed (this is also cross-platform using `node-cds-auth`).
-1. Provides an implementation of Xrm.WebApi.* that can be used in NodeJS integration tests without running in the CDS browser context.
+1. Uses On-behalf-of authentication flow - no username/password/appid needed (this is also cross-platform using `dataverse-auth`).
+1. Provides an implementation of Xrm.WebApi.* that can be used in NodeJS integration tests without running in the browser context.
 1. Provides customisable ejs templates via `dataverse-gen eject` 
 1. Provides a CLI for easily adding types/actions/functions to your project
 1. **Doesn't attempt to provide form script typings - rather simple attribute name constants can be used. You could still use XrmDefinitelyTyped for this if you wish.**
