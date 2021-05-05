@@ -1,9 +1,11 @@
 From your terminal of choice:
 
 ```
+
 mkdir quick-start
 cd quick-start
 npm init
+npm install -g typescript
 tsc --init
 mkdir src
 npm install --save-dev @types/xrm
