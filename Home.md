@@ -1,14 +1,15 @@
-# Welcome to cdsify!
+# Welcome to dataverse-ify!
 ```
-          _     _  __        __  
-   ___ __| |___(_)/ _|_   _  \ \ 
-  / __/ _` / __| | |_| | | |  \ \
- | (_| (_| \__ \ |  _| |_| |  / /
-  \___\__,_|___/_|_|  \__, | /_/ 
-                      |___/    
+       __      __                                        _ ____     
+  ____/ /___ _/ /_____ __   _____  _____________        (_) __/_  __
+ / __  / __ `/ __/ __ `/ | / / _ \/ ___/ ___/ _ \______/ / /_/ / / /
+/ /_/ / /_/ / /_/ /_/ /| |/ /  __/ /  (__  )  __/_____/ / __/ /_/ / 
+\__,_/\__,_/\__/\__,_/ |___/\___/_/  /____/\___/     /_/_/  \__, /  
+        
 ```
-The TypeScript library that allows you to use the CDS/Xrm WebApi using IOrganizationService SDK like types.
-Works with [cdsify-gen](https://www.npmjs.com/package/cdsify-gen) and [node-cds-auth](https://www.npmjs.com/package/node-cds-auth) to create early bound classes.
+The TypeScript library that gives you IOrganizationService SDK like types for use with typescript.
+
+Works with [dataverse-gen](https://www.npmjs.com/package/dataverse-gen) and [dataverse-auth](https://www.npmjs.com/package/dataverse-auth) to create early bound classes.
 
 ## Design Goals
 - Implement an API for use from TypeScript that is close to **IOrganizationService** for use in Model-Driven Form JS Web-Resources or PCF controls.
@@ -27,7 +28,7 @@ Works with [cdsify-gen](https://www.npmjs.com/package/cdsify-gen) and [node-cds-
 1. Delivered via npm - not NuGet - and so only needs VSCode.
 1. Uses On-behalf-of authentication flow - no username/password/appid needed (this is also cross-platform using `node-cds-auth`).
 1. Provides an implementation of Xrm.WebApi.* that can be used in NodeJS integration tests without running in the CDS browser context.
-1. Provides customisable ejs templates via `cdsify-gen eject` 
+1. Provides customisable ejs templates via `dataverse-gen eject` 
 1. Provides a CLI for easily adding types/actions/functions to your project
 1. **Doesn't attempt to provide form script typings - rather simple attribute name constants can be used. You could still use XrmDefinitelyTyped for this if you wish.**
 
@@ -80,4 +81,4 @@ letter1.to = [
 letter1.id = await cdsServiceClient.create(letter1);
 ```
 
-More information - [Quick-Start](https://github.com/scottdurow/cdsify/wiki/Quick-start)
+More information - [Quick-Start](https://github.com/scottdurow/dataverse-ify/wiki/Quick-start)
