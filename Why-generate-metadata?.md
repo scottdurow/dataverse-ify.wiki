@@ -1,8 +1,8 @@
 Unlike the old SOAP endpoint, much of the metadata about requests and responses cannot be inferred from the types. For instance, Integers, Floats, Money, Decimal, Optionsets all are transmitted as simple Numbers. Additionally, much of the navigation properties rely on prior knowledge of the structure of the metadata.
 
-For this reason, cdsify expects some metadata to be available when using odataify and sdkify. This metadata is output when generating the types with `cdsify-gen`
+For this reason, dataverse-ify expects some metadata to be available when using odataify and sdkify. This metadata is output when generating the types with `dataverse-gen`
 
-You can then use the metadata in it's entirity using:
+You can then use the metadata in its entirity using:
 ```
 setMetadataCache(metadataCache);
 ```
@@ -18,7 +18,7 @@ setMetadataCache({
  });
 ```
 
-The metadata objects are constants that are defined in the entity/action/function typescript files output from cdsify-get.
+The metadata objects are constants that are defined in the entity/action/function typescript files output from dataverse-gen.
 
 If you wanted to you could populate the metadata yourself - or even dynamically load it from the server at runtime.
 The metadata takes the form:
