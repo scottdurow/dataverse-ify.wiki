@@ -1,27 +1,27 @@
 From your terminal of choice:
 
 ```
-mkdir quick-cdsify
-cd quick-cdsify
+mkdir quick-start
+cd quick-start
 npm init
 tsc --init
 mkdir src
 npm install --save-dev @types/xrm
-npm install --save cdsify
+npm install --save dataverse-ify
 ```
 
-Now you need to auth against CDS using:
+Now you need to auth against Dataverse using:
 ```
-npx node-cds-auth [environment]
+npx dataverse-auth [environment]
 ```
 E.g.
 ```
-npx node-cds-auth contosoorg.crm.dynamics.com
+npx dataverse-auth contosoorg.crm.dynamics.com
 ```
 
 Now you can generate your types
 ```
-npx cdsify-gen init
+npx dataverse-gen init
 ```
 
 Follow the instructions - you can select the entities/actions/functions to include in the config
@@ -68,8 +68,8 @@ You'll want to update your tsconfig to be similar to:
 
 You can now start to write code using the `XrmContextCdsServiceClient` like:
 ```
-try {
-  const cdsServiceClient = new XrmContextCdsServiceClient(Xrm.WebApi);
+setMetadataCache(metadataCache);
+  const serviceClient = new XrmContextCdsServiceClient(Xrm.WebApi);
 
   const contact1 = {
     logicalName: contactMetadata.logicalName,
@@ -78,28 +78,37 @@ try {
   } as Contact;
 
   // Create contact
-  contact1.id = await cdsServiceClient.create(contact1);
+  contact1.id = await serviceClient.create(contact1);
 
   // Create Account - notice primarycontactid is a simple EntityReference
   const account1 = {
     logicalName: accountMetadata.logicalName,
     name: "Contoso",
-    primarycontactid = Entity.toEntityReference(contact1);
+    primarycontactid: Entity.toEntityReference(contact1),
   } as Account;
 
-  account1.id = await cdsServiceClient.create(account1);
+  account1.id = await serviceClient.create(account1);
 
   // Retreive Account (notice enum AccountAttributes)
-  const accountRetrieved = (await cdsServiceClient.retrieve(accountMetadata.logicalName, account1.id, [
-        AccountAttributes.PrimaryContactId,
-      ])) as Account;
-}
-} catch (ex) {
-  ...
-}
+  const accountRetrieved = await serviceClient.retrieve<Account>(accountMetadata.logicalName, account1.id, [
+    AccountAttributes.PrimaryContactId,
+  ]);
+
+  console.log(accountRetrieved);
 
 ```
-For an example of a webpack configuration, check out a sample template repo [cdsify-jswebresource-template](https://github.com/scottdurow/cdsify-jswebresource-template)
+
+You should get auto resolved references apart from 'Account' since there is a name collision.
+The imports will look something like this:
+```
+import { Entity, setMetadataCache, XrmContextCdsServiceClient } from "dataverse-ify";
+import { AccountAttributes, accountMetadata } from "../dataverse-gen/entities/Account";
+import { Contact, contactMetadata } from "../dataverse-gen/entities/Contact";
+import { Account } from "../dataverse-gen/entities/Account";
+import { metadataCache } from "../dataverse-gen/metadata";
+```
+
+For an example of a webpack configuration, check out a sample template repo [cdsify-jswebresource-template](https://github.com/scottdurow/dataverse-jswebresource-template)
 
 If you don't want to use the XrmContextCdsServiceClient - that's fine you can just use the [cdsify methods to transform the raw WebApi request/responses](https://github.com/scottdurow/cdsify/wiki/Using-cdsify-without-CdsServiceClient).
 
