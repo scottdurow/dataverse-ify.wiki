@@ -1,6 +1,6 @@
 ## "I don't want to use your stinky CdsServiceClient class..."
 
-That's fine, you can still get the benefit from cdsify by using odataify and sdkify to move objects back and forth between the WebApi format and the SDK style format:
+That's fine, you can still get the benefit from dataverse-ify by using odataify and sdkify to move objects back and forth between the WebApi format and the SDK style format:
 
 ```
 const sdkStyleEntity = {
