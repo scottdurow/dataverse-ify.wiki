@@ -71,32 +71,32 @@ You'll want to update your tsconfig to be similar to:
 You can now start to write code using the `XrmContextCdsServiceClient` like:
 ```
 setMetadataCache(metadataCache);
-  const serviceClient = new XrmContextCdsServiceClient(Xrm.WebApi);
+const serviceClient = new XrmContextCdsServiceClient(Xrm.WebApi);
 
-  const contact1 = {
-    logicalName: contactMetadata.logicalName,
-    firstname: "Jazzy",
-    lastname: "Jeff",
-  } as Contact;
+const contact1 = {
+logicalName: contactMetadata.logicalName,
+firstname: "Jazzy",
+lastname: "Jeff",
+} as Contact;
 
-  // Create contact
-  contact1.id = await serviceClient.create(contact1);
+// Create contact
+contact1.id = await serviceClient.create(contact1);
 
-  // Create Account - notice primarycontactid is a simple EntityReference
-  const account1 = {
-    logicalName: accountMetadata.logicalName,
-    name: "Contoso",
-    primarycontactid: Entity.toEntityReference(contact1),
-  } as Account;
+// Create Account - notice primarycontactid is a simple EntityReference
+const account1 = {
+logicalName: accountMetadata.logicalName,
+name: "Contoso",
+primarycontactid: Entity.toEntityReference(contact1),
+} as Account;
 
-  account1.id = await serviceClient.create(account1);
+account1.id = await serviceClient.create(account1);
 
-  // Retreive Account (notice enum AccountAttributes)
-  const accountRetrieved = await serviceClient.retrieve<Account>(accountMetadata.logicalName, account1.id, [
-    AccountAttributes.PrimaryContactId,
-  ]);
+// Retreive Account (notice enum AccountAttributes)
+const accountRetrieved = await serviceClient.retrieve<Account>(accountMetadata.logicalName, account1.id, [
+AccountAttributes.PrimaryContactId,
+]);
 
-  console.log(accountRetrieved);
+console.log(accountRetrieved);
 
 ```
 
