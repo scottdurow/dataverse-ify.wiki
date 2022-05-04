@@ -112,6 +112,6 @@ import { metadataCache } from "../dataverse-gen/metadata";
 
 For an example of a webpack configuration, check out a sample template repo [cdsify-jswebresource-template](https://github.com/scottdurow/dataverse-jswebresource-template)
 
-If you don't want to use the XrmContextCdsServiceClient - that's fine you can just use the [cdsify methods to transform the raw WebApi request/responses](https://github.com/scottdurow/cdsify/wiki/Using-cdsify-without-CdsServiceClient).
+If you don't want to use the XrmContextCdsServiceClient - that's fine you can just use the [cdsify methods to transform the raw WebApi request/responses](https://github.com/scottdurow/dataverse-ify/wiki/Using-dataverse%E2%80%90ify-without-the-CdsServiceClient).
 
 
