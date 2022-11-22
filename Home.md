@@ -1,3 +1,5 @@
+> **Note**: These wiki pages have been deprecated and only apply to version 1. Please refer to [the latest documentation](https://github.com/scottdurow/dataverse-ify/blob/master/docs/home.md).
+
 # Welcome to dataverse-ify!
 ```
        __      __                                        _ ____     
