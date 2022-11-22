@@ -1,3 +1,5 @@
+> **Note**: These wiki pages have been deprecated and only apply to version 1. Please refer to [the latest documentation](https://github.com/scottdurow/dataverse-ify/blob/master/docs/home.md).
+
 ## "I don't want to use your stinky CdsServiceClient class..."
 
 That's fine, you can still get the benefit from dataverse-ify by using odataify and sdkify to move objects back and forth between the WebApi format and the SDK style format:
