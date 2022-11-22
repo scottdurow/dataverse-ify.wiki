@@ -1,3 +1,5 @@
+> **Note**: These wiki pages have been deprecated and only apply to version 1. Please refer to [the latest documentation](https://github.com/scottdurow/dataverse-ify/blob/master/docs/home.md).
+
 Dataverseify comes with an implementation of the Xrm.WebApi that can be run in native node tests:
 
 To setup, simply:
