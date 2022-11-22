@@ -1,3 +1,5 @@
+> **Note**: These wiki pages have been deprecated and only apply to version 1. Please refer to [the latest documentation](https://github.com/scottdurow/dataverse-ify/blob/master/docs/home.md).
+
 Unlike the old SOAP endpoint, much of the metadata about requests and responses cannot be inferred from the types. For instance, Integers, Floats, Money, Decimal, Optionsets all are transmitted as simple Numbers. Additionally, much of the navigation properties rely on prior knowledge of the structure of the metadata.
 
 For this reason, dataverse-ify expects some metadata to be available when using odataify and sdkify. This metadata is output when generating the types with `dataverse-gen`
